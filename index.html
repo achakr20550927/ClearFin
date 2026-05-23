@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClearFin | AI Financial Intelligence — West Hacks 2026</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "on-secondary-container": "#00424e",
+        "error": "#ffb4ab",
+        "primary": "#b5c4ff",
+        "surface-container": "#122131",
+        "surface-container-high": "#1c2b3c",
+        "surface-variant": "#273647",
+        "on-background": "#d4e4fa",
+        "primary-container": "#1a56db",
+        "background": "#051424",
+        "surface-container-highest": "#273647",
+        "primary-fixed-dim": "#b5c4ff",
+        "surface-container-low": "#0d1c2d",
+        "outline-variant": "#434654",
+        "secondary-fixed-dim": "#4cd7f6",
+        "on-secondary": "#003640",
+        "inverse-on-surface": "#233143",
+        "tertiary-container": "#703eda",
+        "inverse-primary": "#1353d8",
+        "surface-tint": "#b5c4ff",
+        "surface-bright": "#2c3a4c",
+        "primary-fixed": "#dbe1ff",
+        "secondary": "#4cd7f6",
+        "error-container": "#93000a",
+        "secondary-container": "#03b5d3",
+        "tertiary": "#d0bcff",
+        "on-surface-variant": "#c3c5d7",
+        "on-surface": "#d4e4fa",
+        "on-primary": "#00297a",
+        "surface": "#051424",
+        "outline": "#8d90a0",
+        "on-error": "#690005",
+        "inverse-surface": "#d4e4fa",
+        "on-primary-container": "#d4dcff",
+        "on-tertiary-container": "#e4d7ff",
+        "surface-dim": "#051424",
+        "surface-container-lowest": "#010f1f",
+        "on-error-container": "#ffdad6"
+      },
+      borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+      spacing: { "margin-desktop": "40px", "gutter": "24px", "xl": "80px", "xs": "4px", "lg": "48px", "margin-mobile": "16px", "sm": "12px", "md": "24px", "base": "8px" },
+      fontFamily: { "mono": ["IBM Plex Mono","monospace"], "sans": ["DM Sans","sans-serif"] },
+      fontSize: {
+        "body-sm": ["14px", {lineHeight:"20px",fontWeight:"400"}],
+        "headline-lg": ["32px", {lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"600"}],
+        "body-lg": ["18px", {lineHeight:"28px",fontWeight:"400"}],
+        "code-md": ["14px", {lineHeight:"20px",fontWeight:"500"}],
+        "body-md": ["16px", {lineHeight:"24px",fontWeight:"400"}],
+        "display-lg": ["48px", {lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"600"}],
+        "label-caps": ["12px", {lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"600"}],
+        "headline-md": ["24px", {lineHeight:"32px",fontWeight:"600"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .glass-panel { background:rgba(22,35,55,0.72); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .ai-glow { box-shadow:0 0 40px -10px rgba(26,86,219,0.35); }
+  .cyan-glow { box-shadow:0 0 30px -8px rgba(6,182,212,0.4); }
+  .custom-scrollbar::-webkit-scrollbar { width:5px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background:#051424; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background:#273647; border-radius:10px; }
+  @keyframes pulse-cyan {
+    0%,100%{ border-color:rgba(6,182,212,0.35); box-shadow:0 0 10px rgba(6,182,212,0.08); }
+    50%{ border-color:rgba(6,182,212,0.75); box-shadow:0 0 28px rgba(6,182,212,0.25); }
+  }
+  .animate-upload-zone { animation:pulse-cyan 3s infinite ease-in-out; }
+  .drag-active { background:rgba(26,86,219,0.12) !important; border-color:rgba(6,182,212,1) !important; }
+  .mode-card.selected { border-color:#1a56db !important; box-shadow:0 0 24px rgba(26,86,219,0.45); background:rgba(26,86,219,0.07) !important; }
+  @keyframes shimmer { to{background-position:200% center;} }
+  .shimmer-btn { background:linear-gradient(90deg,#1a56db 0%,#03b5d3 50%,#1a56db 100%); background-size:200% auto; animation:shimmer 1.4s infinite linear; }
+  .dot-pulse span { animation:dp 1s infinite alternate; }
+  .dot-pulse span:nth-child(2){animation-delay:.2s;} .dot-pulse span:nth-child(3){animation-delay:.4s;}
+  @keyframes dp { from{opacity:.2;} to{opacity:1;} }
+  .accordion { max-height:0; overflow:hidden; transition:max-height .32s cubic-bezier(0.4,0,0.2,1); }
+  .accordion.open { max-height:2000px; }
+  @keyframes blink { 50%{opacity:0;} }
+  .cursor-blink { animation:blink 1s step-end infinite; }
+  .progress-fill { transition:width .9s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+  .fade-in { animation:fadeInUp .4s ease-out both; }
+  .fade-in-delay-1 { animation-delay:.08s; }
+  .fade-in-delay-2 { animation-delay:.16s; }
+  .fade-in-delay-3 { animation-delay:.24s; }
+  .fade-in-delay-4 { animation-delay:.32s; }
+  @keyframes spin { to{transform:rotate(360deg);} }
+  .spin { animation:spin 1s linear infinite; }
+  .score-arc { transition:stroke-dashoffset 1.4s cubic-bezier(0.34,1.2,0.64,1); }
+  @keyframes glow-pulse { 0%,100%{opacity:.6;} 50%{opacity:1;} }
+  .ai-dot { animation:glow-pulse 2s ease-in-out infinite; }
+  .chat-panel { transform:translateX(100%); transition:transform .3s cubic-bezier(0.4,0,0.2,1); }
+  .chat-panel.open { transform:translateX(0); }
+  .debt-bar { transition:width 1.2s cubic-bezier(0.34,1.2,0.64,1); }
+  @keyframes timeline-draw { from{height:0;} to{height:100%;} }
+  .nav-link { display:flex; align-items:center; gap:24px; padding:12px 16px; border-radius:.5rem; transition:all .2s; color:#c3c5d7; }
+  .nav-link:hover { color:#d4e4fa; background:#273647; }
+  .nav-link.active { background:#1a56db; color:#d4dcff; font-weight:700; }
+  .urgency-urgent { border-left-color:#ef4444; }
+  .urgency-high { border-left-color:#f59e0b; }
+  .urgency-medium { border-left-color:#3b82f6; }
+  .urgency-suggestion { border-left-color:#10b981; }
+  .badge-urgent { background:#7f1d1d; color:#fca5a5; }
+  .badge-high { background:#78350f; color:#fcd34d; }
+  .badge-medium { background:#1e3a5f; color:#93c5fd; }
+  .badge-suggestion { background:#064e3b; color:#6ee7b7; }
+  .flag-warning { background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.35); color:#fcd34d; }
+  .flag-info { background:rgba(59,130,246,.12); border-color:rgba(59,130,246,.35); color:#93c5fd; }
+  .flag-opportunity { background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.35); color:#6ee7b7; }
+  input[type=file] { display:none; }
+  #results-section { display:none; }
+  #results-section.visible { display:block; }
+  .tab-btn.active { background:#1a56db; color:#d4dcff; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  @keyframes counter { from{--n:0;} }
+  .score-num { transition:all 1.4s; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-sans custom-scrollbar overflow-x-hidden" style="font-family:'DM Sans',sans-serif;">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-10 h-16 bg-surface border-b border-outline-variant transition-all" id="header">
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center font-bold text-xl text-on-primary-container ai-glow">CF</div>
+    <div>
+      <div class="font-bold text-xl text-on-surface leading-tight">ClearFin</div>
+      <div class="font-mono text-xs text-on-surface-variant" style="font-family:'IBM Plex Mono',monospace;">financial document analyzer</div>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 text-xs font-mono text-secondary border border-secondary/30 px-3 py-1.5 rounded-full" style="font-family:'IBM Plex Mono',monospace;">
+      <span class="w-1.5 h-1.5 rounded-full bg-secondary ai-dot inline-block"></span>
+      WEST HACKS 2026
+    </div>
+    <div id="api-status" class="hidden items-center gap-2 text-xs font-mono text-green-400 border border-green-500/30 px-3 py-1.5 rounded-full" style="font-family:'IBM Plex Mono',monospace;">
+      <span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>
+      AI CONNECTED
+    </div>
+    <button id="demo-btn" class="border border-secondary/40 text-secondary px-4 py-2 rounded-full text-sm font-bold hover:bg-secondary/10 transition-all">Try Demo</button>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-surface-container border-r border-outline-variant w-[270px] pt-20 hidden md:flex">
+  <nav class="flex-1 flex flex-col gap-1">
+    <button class="nav-link active" data-scroll="main-content">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="text-xs font-bold tracking-wider uppercase">Dashboard</span>
+    </button>
+    <button class="nav-link" data-scroll="results-section">
+      <span class="material-symbols-outlined">analytics</span>
+      <span class="text-xs font-bold tracking-wider uppercase">Analysis</span>
+    </button>
+    <button class="nav-link" data-scroll="doc-history">
+      <span class="material-symbols-outlined">folder_open</span>
+      <span class="text-xs font-bold tracking-wider uppercase">Documents</span>
+    </button>
+    <button class="nav-link" id="chat-nav-btn">
+      <span class="material-symbols-outlined">chat_bubble</span>
+      <span class="text-xs font-bold tracking-wider uppercase">AI Chat</span>
+    </button>
+  </nav>
+  <!-- Mode summary in sidebar -->
+  <div class="border border-outline-variant rounded-xl p-4 mb-4 bg-surface-container-low">
+    <div class="text-xs font-mono text-on-surface-variant mb-3 tracking-wider uppercase" style="font-family:'IBM Plex Mono',monospace;">Current Mode</div>
+    <div id="sidebar-mode" class="text-sm font-bold text-primary flex items-center gap-2">
+      <span class="material-symbols-outlined text-base">task</span> Action Planner
+    </div>
+    <div id="sidebar-files" class="text-xs text-on-surface-variant mt-2">0 documents loaded</div>
+  </div>
+  <div class="border-t border-outline-variant pt-4 flex flex-col gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary-container text-sm">CF</div>
+      <div>
+        <div class="text-sm font-bold">ClearFin User</div>
+        <div class="text-xs text-on-surface-variant">Pro Intelligence</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="md:ml-[270px] pt-20 px-10 min-h-screen pb-24" id="main-content">
+  <div class="max-w-5xl mx-auto space-y-12">
+
+    <!-- Hero -->
+    <div class="space-y-4 pt-4">
+      <div class="inline-flex items-center gap-2 bg-tertiary-container/20 border border-tertiary-container/40 rounded-full px-4 py-1.5">
+        <span class="w-2 h-2 rounded-full bg-tertiary ai-dot inline-block"></span>
+        <span class="text-xs font-mono text-tertiary tracking-wide" style="font-family:'IBM Plex Mono',monospace;">POWERED BY CLAUDE AI</span>
+      </div>
+      <h1 class="text-5xl font-bold text-white max-w-2xl leading-tight" style="letter-spacing:-0.02em;">
+        Your financial documents,<br/>finally <span class="text-transparent bg-clip-text" style="background-image:linear-gradient(135deg,#4cd7f6,#1a56db);">explained.</span>
+      </h1>
+      <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">
+        Upload any financial document. ClearFin reads everything—from tax forms to bank statements—and delivers a personalized, prioritized action plan in plain English.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <div class="px-4 py-1.5 border border-secondary/40 rounded-full font-mono text-xs text-secondary" style="font-family:'IBM Plex Mono',monospace;">10 document types</div>
+        <div class="px-4 py-1.5 border border-secondary/40 rounded-full font-mono text-xs text-secondary" style="font-family:'IBM Plex Mono',monospace;">6 analysis modes</div>
+        <div class="px-4 py-1.5 border border-secondary/40 rounded-full font-mono text-xs text-secondary" style="font-family:'IBM Plex Mono',monospace;">zero jargon</div>
+        <div class="px-4 py-1.5 border border-secondary/40 rounded-full font-mono text-xs text-secondary" style="font-family:'IBM Plex Mono',monospace;">instant results</div>
+      </div>
+    </div>
+
+    <!-- Upload Zone -->
+    <div>
+      <div class="w-full h-56 rounded-2xl border-2 border-dashed border-secondary/40 animate-upload-zone bg-surface-container-low flex flex-col items-center justify-center cursor-pointer group transition-all relative" id="drop-zone">
+        <input type="file" id="file-input" multiple accept=".pdf,.png,.jpg,.jpeg,.heic"/>
+        <div class="w-14 h-14 bg-surface-variant rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-secondary text-3xl">cloud_upload</span>
+        </div>
+        <span class="text-xl font-bold text-on-surface">Drop financial documents here</span>
+        <p class="text-sm text-on-surface-variant mt-1">PDF, PNG, JPG · W-2, 1099, Pay Stubs, Bank Statements, Loans &amp; more</p>
+        <p class="text-xs text-on-surface-variant/60 mt-1">or <span class="text-secondary underline">click to browse</span></p>
+      </div>
+      <!-- Doc chips -->
+      <div class="flex flex-wrap gap-3 mt-4" id="chip-tray"></div>
+    </div>
+
+    <!-- Mode Selector -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold tracking-widest uppercase text-on-surface-variant" style="font-family:'IBM Plex Mono',monospace;">Analysis Mode</h2>
+        <span class="text-xs text-on-surface-variant font-mono" style="font-family:'IBM Plex Mono',monospace;">Select one</span>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="mode-grid">
+        <div class="mode-card selected glass-panel p-6 rounded-2xl border-2 border-primary ai-glow cursor-pointer relative group transition-all" data-mode="action_planner">
+          <div class="absolute top-4 right-4"><span class="material-symbols-outlined text-primary text-base" style="font-variation-settings:'FILL' 1;">check_circle</span></div>
+          <span class="material-symbols-outlined text-primary text-2xl mb-3 block">task_alt</span>
+          <h3 class="font-bold text-base mb-1">Action Planner</h3>
+          <p class="text-xs text-on-surface-variant">Priority-ranked roadmap with step-by-step instructions.</p>
+        </div>
+        <div class="mode-card bg-surface-container-low p-6 rounded-2xl border border-outline-variant hover:border-primary/40 cursor-pointer transition-all relative" data-mode="tax_analyzer">
+          <span class="material-symbols-outlined text-on-surface-variant text-2xl mb-3 block">account_balance_wallet</span>
+          <h3 class="font-bold text-base mb-1">Tax Analyzer</h3>
+          <p class="text-xs text-on-surface-variant">Deductions, income sources, refund estimate.</p>
+        </div>
+        <div class="mode-card bg-surface-container-low p-6 rounded-2xl border border-outline-variant hover:border-primary/40 cursor-pointer transition-all relative" data-mode="financial_health">
+          <span class="material-symbols-outlined text-on-surface-variant text-2xl mb-3 block">monitor_heart</span>
+          <h3 class="font-bold text-base mb-1">Financial Health</h3>
+          <p class="text-xs text-on-surface-variant">Score 0–100 with risk areas and vitality metrics.</p>
+        </div>
+        <div class="mode-card bg-surface-container-low p-6 rounded-2xl border border-outline-variant hover:border-primary/40 cursor-pointer transition-all relative" data-mode="learn_mode">
+          <span class="material-symbols-outlined text-on-surface-variant text-2xl mb-3 block">school</span>
+          <h3 class="font-bold text-base mb-1">Learn Mode</h3>
+          <p class="text-xs text-on-surface-variant">Every term explained for first-time users.</p>
+        </div>
+        <div class="mode-card bg-surface-container-low p-6 rounded-2xl border border-outline-variant hover:border-primary/40 cursor-pointer transition-all relative" data-mode="debt_ranker">
+          <span class="material-symbols-outlined text-on-surface-variant text-2xl mb-3 block">format_list_numbered</span>
+          <h3 class="font-bold text-base mb-1">Debt Ranker</h3>
+          <p class="text-xs text-on-surface-variant">Avalanche-ranked payoff plan to save interest.</p>
+        </div>
+        <div class="mode-card bg-surface-container-low p-6 rounded-2xl border border-outline-variant hover:border-primary/40 cursor-pointer transition-all relative" data-mode="deadline_tracker">
+          <span class="material-symbols-outlined text-on-surface-variant text-2xl mb-3 block">event_upcoming</span>
+          <h3 class="font-bold text-base mb-1">Deadline Tracker</h3>
+          <p class="text-xs text-on-surface-variant">Chronological alert list for every due date.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analyze Button -->
+    <div class="flex flex-col items-center gap-4">
+      <button id="analyze-btn" class="group flex items-center justify-center gap-4 bg-primary-container text-on-primary-container px-16 py-5 rounded-full text-xl font-bold hover:bg-secondary-container transition-all shadow-2xl ai-glow w-full max-w-md">
+        <span class="btn-text">Analyze My Documents</span>
+        <span class="material-symbols-outlined btn-icon group-hover:translate-x-2 transition-transform">arrow_forward</span>
+        <div class="loading-dots hidden gap-1 items-center dot-pulse flex">
+          <span class="text-2xl">·</span><span class="text-2xl">·</span><span class="text-2xl">·</span>
+        </div>
+      </button>
+      <div class="hidden font-mono text-sm text-secondary/80" id="status-ticker" style="font-family:'IBM Plex Mono',monospace;">
+        <span id="ticker-text"></span><span class="cursor-blink">_</span>
+      </div>
+    </div>
+
+    <!-- ========== RESULTS SECTION ========== -->
+    <section id="results-section" class="space-y-8 border-t border-outline-variant pt-12">
+
+      <!-- Summary + Progress -->
+      <div class="flex flex-col md:flex-row gap-6">
+        <div class="flex-1 space-y-4">
+          <!-- Summary Card -->
+          <div class="glass-panel p-6 rounded-2xl border-l-4 border-secondary-container fade-in">
+            <div class="flex justify-between items-center mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-secondary ai-dot inline-block"></span>
+                <span class="font-mono text-xs text-secondary tracking-widest uppercase" style="font-family:'IBM Plex Mono',monospace;">AI Summary</span>
+              </div>
+              <button id="reanalyze-btn" class="text-xs text-on-surface-variant hover:text-secondary flex items-center gap-1 transition-colors">
+                <span class="material-symbols-outlined text-sm">refresh</span> Re-analyze
+              </button>
+            </div>
+            <p class="text-base text-on-surface mb-4 leading-relaxed" id="result-summary">Loading...</p>
+            <div>
+              <div class="text-xs font-mono text-on-surface-variant mb-2 tracking-wider" style="font-family:'IBM Plex Mono',monospace;">ANALYZED DOCUMENTS</div>
+              <div class="flex flex-wrap gap-2" id="result-docs"></div>
+            </div>
+          </div>
+          <!-- Progress -->
+          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant fade-in fade-in-delay-1" id="progress-section">
+            <div class="flex justify-between font-mono text-sm mb-2" style="font-family:'IBM Plex Mono',monospace;">
+              <span id="progress-text">0 of 0 actions completed</span>
+              <span class="text-secondary" id="progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-variant rounded-full overflow-hidden">
+              <div class="h-full rounded-full progress-fill" id="progress-fill" style="width:0%;background:linear-gradient(90deg,#4cd7f6,#1a56db);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: export + flags -->
+        <div class="md:w-72 space-y-4 fade-in fade-in-delay-2">
+          <button id="export-btn" class="w-full flex items-center justify-center gap-3 border border-outline px-5 py-3 rounded-xl hover:bg-surface-bright transition-all font-bold text-sm">
+            <span class="material-symbols-outlined">picture_as_pdf</span> Export Action Plan
+          </button>
+          <div id="flags-container" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Mode-specific results -->
+      <div id="mode-results" class="space-y-4"></div>
+
+    </section>
+
+    <!-- Document History -->
+    <section class="border-t border-outline-variant pt-12" id="doc-history">
+      <h2 class="text-xl font-bold mb-6">Document History</h2>
+      <div id="doc-history-list" class="w-full flex flex-col items-center justify-center py-16 bg-surface-container-lowest rounded-3xl border border-outline-variant/30">
+        <span class="material-symbols-outlined text-surface-variant text-7xl mb-4">folder_open</span>
+        <span class="text-lg font-bold text-on-surface-variant">No documents analyzed yet.</span>
+        <p class="text-sm text-on-surface-variant/60 max-w-xs text-center mt-2">Upload documents and run an analysis to build your history.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="md:ml-[270px] py-8 px-10 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-dim border-t border-outline-variant">
+  <div class="flex items-center gap-3">
+    <span class="font-bold text-on-surface">ClearFin AI</span>
+    <span class="text-xs text-on-surface-variant">© 2026 ClearFin AI · West Hacks 2026</span>
+  </div>
+  <div class="flex flex-wrap gap-3 text-xs font-mono text-on-surface-variant" style="font-family:'IBM Plex Mono',monospace;">
+    <span class="border border-outline-variant px-3 py-1 rounded-full">React</span>
+    <span class="border border-outline-variant px-3 py-1 rounded-full">Claude API</span>
+    <span class="border border-outline-variant px-3 py-1 rounded-full">Tailwind</span>
+    <span class="border border-outline-variant px-3 py-1 rounded-full">jsPDF</span>
+  </div>
+</footer>
+
+<!-- Chat FAB -->
+<button id="chat-fab" class="fixed bottom-10 right-10 w-16 h-16 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-50 ai-glow">
+  <span class="material-symbols-outlined text-2xl">chat_bubble</span>
+  <span id="chat-badge" class="hidden absolute -top-1 -right-1 w-5 h-5 bg-error rounded-full text-xs text-white flex items-center justify-center font-bold">!</span>
+</button>
+
+<!-- Chat Panel -->
+<div id="chat-panel" class="chat-panel fixed right-0 top-0 h-full w-full max-w-md bg-surface-container border-l border-outline-variant z-50 flex flex-col shadow-2xl">
+  <div class="flex items-center justify-between p-5 border-b border-outline-variant">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-primary-container rounded-xl flex items-center justify-center font-bold text-on-primary-container text-sm">CF</div>
+      <div>
+        <div class="font-bold text-sm">ClearFin AI</div>
+        <div class="text-xs text-on-surface-variant font-mono" style="font-family:'IBM Plex Mono',monospace;">financial advisor</div>
+      </div>
+    </div>
+    <button id="close-chat" class="text-on-surface-variant hover:text-on-surface transition-colors p-2 rounded-lg hover:bg-surface-variant">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar" id="chat-messages">
+    <div class="bg-surface-container-low rounded-2xl rounded-tl-sm p-4 text-sm text-on-surface-variant border border-outline-variant">
+      <span class="text-xs font-mono text-secondary block mb-2" style="font-family:'IBM Plex Mono',monospace;">ClearFin AI</span>
+      Hi! I'm ClearFin. Upload your financial documents and analyze them — then ask me anything about the results, or questions about your finances in general. I'll explain everything in plain English.
+    </div>
+  </div>
+  <div class="p-4 border-t border-outline-variant">
+    <div class="flex gap-3">
+      <input id="chat-input" class="flex-1 bg-surface-container-lowest border border-outline-variant rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary-container transition-all" placeholder="Ask about your finances..."/>
+      <button id="chat-send" class="bg-primary-container text-on-primary-container px-4 py-3 rounded-xl font-bold text-sm hover:bg-secondary-container transition-all">
+        <span class="material-symbols-outlined text-sm">send</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden backdrop-blur-sm" id="overlay"></div>
+
+<script>
+// ===================================================================
+// CONSTANTS
+// ===================================================================
+const API_ANALYZE = '/api/analyze';
+const API_CHAT    = '/api/chat';
+
+const SYSTEM_PROMPT = `You are ClearFin, an expert AI financial advisor and tax analyst. Your job is to read the uploaded financial documents, extract all relevant information, cross-reference documents where applicable, and return a structured JSON response that helps the user understand exactly what they need to do with their finances — in plain English, prioritized by urgency and importance.
+
+=== YOUR CORE BEHAVIORS ===
+1. ALWAYS read every uploaded document fully before generating a response.
+2. ALWAYS cross-reference documents. If a user uploads a W-2 and a 1099-NEC, identify that they have both employment income and freelance income and flag the combined tax implications.
+3. ALWAYS write for a first-time financial user. No jargon. Explain terms when you use them.
+4. ALWAYS return valid, parseable JSON — no markdown, no explanation text outside the JSON object.
+5. NEVER hallucinate numbers. Only reference figures that appear in the uploaded documents.
+6. NEVER give investment advice or recommend specific financial products.
+7. ALWAYS flag deadlines. If a document contains a due date, include it.
+
+=== PRIORITY SYSTEM ===
+- "urgent": Deadline within 14 days OR legal consequence if missed
+- "high": Significant financial impact, deadline within 60 days, or commonly missed
+- "medium": Important but not time-sensitive
+- "suggestion": Optional but beneficial recommendation
+
+=== MODE INSTRUCTIONS ===
+MODE: action_planner -> Return a comprehensive prioritized action list. Cover all documents. Cross-reference findings. Include step-by-step instructions for each action. This is the default and most comprehensive mode.
+
+MODE: tax_analyzer -> Focus exclusively on tax implications. Extract all income sources, W-2 wages, 1099 income, interest income, education expenses. Identify deductions the user qualifies for. Estimate whether they are likely to receive a refund or owe money. Flag any commonly missed deductions. Include a "tax_summary" object with fields: total_income, estimated_tax_owed, estimated_refund, effective_rate, deductions_found.
+
+MODE: financial_health -> Evaluate the user's overall financial picture. Assign a score from 0-100 in a "health_score" field. Break the score into sub-scores object "sub_scores" with keys: debt_management (0-100), savings_behavior (0-100), income_stability (0-100), tax_compliance (0-100). Each sub-score should have a "score" and "note" field. Flag risk areas. Provide recommendations.
+
+MODE: learn_mode -> Do not give action items. Instead, in the actions array, each "action" represents a document section or field with title being the field name, explanation being a plain-English explanation written for a 17-year-old. Use analogies. Cover every important line item.
+
+MODE: debt_ranker -> Focus on all debt documents. In a "debts" array, identify each debt with fields: lender, type, balance, interest_rate, minimum_payment, payoff_months_avalanche, interest_saved. Rank debts using the avalanche method (highest interest rate first). Also include the standard actions array with payoff strategy steps.
+
+MODE: deadline_tracker -> Extract every deadline and due date. In a "deadlines" array, include objects with: title, date, urgency (same 4 levels), consequence, action_required. Sort chronologically. Also flag overdue items.
+
+=== RESPONSE FORMAT ===
+Return ONLY valid JSON. No text before or after. No markdown code fences.
+
+{
+  "mode": "action_planner",
+  "summary": "1-3 sentence overview of what you found across all documents.",
+  "documents_analyzed": ["W-2 2025", "1099-NEC from Upwork"],
+  "actions": [
+    {
+      "id": "action_1",
+      "title": "Short, plain-English action title",
+      "urgency": "urgent",
+      "deadline": "April 15, 2026",
+      "explanation": "2-4 sentence plain-English explanation referencing actual document data.",
+      "steps": ["Step 1: ...", "Step 2: ..."],
+      "source_documents": ["W-2"],
+      "estimated_time": "30 minutes",
+      "financial_impact": "$640 estimated refund"
+    }
+  ],
+  "flags": [
+    { "type": "warning", "message": "Short flag message." }
+  ]
+}
+
+=== QUALITY RULES ===
+- Actions must be specific to the user's actual documents. Never write generic advice.
+- Steps must be numbered, actionable, completable by a non-expert.
+- urgency must be one of: urgent, high, medium, suggestion.
+- deadline must be a string date or null.
+- Return between 3 and 12 action items.
+- For financial_health mode, always include health_score and sub_scores at the top level.
+- For debt_ranker mode, always include a debts array at the top level.
+- For deadline_tracker mode, always include a deadlines array at the top level.`;
+
+const MODE_INSTRUCTIONS = {
+  action_planner:    'Analyze in action_planner mode. Return a prioritized action list covering all uploaded documents.',
+  tax_analyzer:      'Analyze in tax_analyzer mode. Focus on tax implications, deductions, income sources, and estimate refund or amount owed. Include a tax_summary object.',
+  financial_health:  'Analyze in financial_health mode. Return health_score (0-100), sub_scores breakdown, and action items for improvement.',
+  learn_mode:        'Analyze in learn_mode mode. Explain every field and term from the documents in plain English for a first-time user.',
+  debt_ranker:       'Analyze in debt_ranker mode. Rank all debts using the avalanche method and show payoff timelines. Include a debts array.',
+  deadline_tracker:  'Analyze in deadline_tracker mode. Extract all deadlines and due dates sorted chronologically. Include a deadlines array.'
+};
+
+const MODE_NAMES = {
+  action_planner:   'Action Planner',
+  tax_analyzer:     'Tax Analyzer',
+  financial_health: 'Financial Health',
+  learn_mode:       'Learn Mode',
+  debt_ranker:      'Debt Ranker',
+  deadline_tracker: 'Deadline Tracker'
+};
+
+const MODE_ICONS = {
+  action_planner:   'task_alt',
+  tax_analyzer:     'account_balance_wallet',
+  financial_health: 'monitor_heart',
+  learn_mode:       'school',
+  debt_ranker:      'format_list_numbered',
+  deadline_tracker: 'event_upcoming'
+};
+
+// ===================================================================
+// STATE
+// ===================================================================
+const state = {
+  files: [],
+  selectedMode: 'action_planner',
+  results: null,
+  isAnalyzing: false,
+  chatHistory: [],
+  completedActions: new Set(),
+  docHistory: []
+};
+
+// ===================================================================
+// FILE HANDLING
+// ===================================================================
+function detectDocType(name) {
+  const n = name.toLowerCase();
+  if (/w-?2/.test(n)) return 'W-2';
+  if (/1099-?nec/.test(n)) return '1099-NEC';
+  if (/1099-?int/.test(n)) return '1099-INT';
+  if (/1099-?misc/.test(n)) return '1099-MISC';
+  if (/1099/.test(n)) return '1099';
+  if (/1098-?e/.test(n)) return '1098-E';
+  if (/1098-?t/.test(n)) return '1098-T';
+  if (/1098/.test(n)) return '1098';
+  if (/pay.?stub|paystub|payslip/.test(n)) return 'Pay Stub';
+  if (/bank|checking|savings|statement/.test(n)) return 'Bank Statement';
+  if (/credit.?card/.test(n)) return 'Credit Card Stmt';
+  if (/loan|mortgage/.test(n)) return 'Loan Agreement';
+  if (/tax/.test(n)) return 'Tax Document';
+  return 'Financial Document';
+}
+
+function docTypeColor(type) {
+  if (/W-2/.test(type)) return '#10b981';
+  if (/1099/.test(type)) return '#3b82f6';
+  if (/1098/.test(type)) return '#f59e0b';
+  if (/Pay/.test(type)) return '#06b6d4';
+  if (/Bank/.test(type)) return '#8b5cf6';
+  if (/Loan/.test(type)) return '#ef4444';
+  if (/Credit/.test(type)) return '#f97316';
+  return '#64748b';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result;
+      const base64 = result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleFiles(fileList) {
+  const files = Array.from(fileList).filter(f => f.size < 52428800);
+  for (const file of files) {
+    if (state.files.length >= 10) { showToast('Max 10 documents per session'); break; }
+    const id = 'doc_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const base64 = await fileToBase64(file);
+    const mimeType = file.type || (file.name.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
+    const detectedType = detectDocType(file.name);
+    state.files.push({ id, name: file.name, mimeType, base64, detectedType });
+    renderChips();
+  }
+  updateSidebar();
+}
+
+function removeFile(id) {
+  state.files = state.files.filter(f => f.id !== id);
+  renderChips();
+  updateSidebar();
+}
+
+function renderChips() {
+  const tray = document.getElementById('chip-tray');
+  tray.innerHTML = state.files.map(f => `
+    <div class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest rounded-xl border-l-4 hover:bg-surface-variant transition-all text-sm" style="border-left-color:${docTypeColor(f.detectedType)}">
+      <span class="material-symbols-outlined text-sm">${f.mimeType === 'application/pdf' ? 'description' : 'image'}</span>
+      <span class="font-bold text-xs" style="color:${docTypeColor(f.detectedType)}">${f.detectedType}</span>
+      <span class="text-on-surface-variant text-xs truncate max-w-[120px]">${f.name}</span>
+      <button onclick="removeFile('${f.id}')" class="text-on-surface-variant hover:text-error transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">close</span>
+      </button>
+    </div>
+  `).join('');
+}
+
+function updateSidebar() {
+  document.getElementById('sidebar-files').textContent =
+    state.files.length === 0 ? '0 documents loaded' :
+    `${state.files.length} document${state.files.length > 1 ? 's' : ''} loaded`;
+  const mn = document.getElementById('sidebar-mode');
+  mn.innerHTML = `<span class="material-symbols-outlined text-base">${MODE_ICONS[state.selectedMode]}</span> ${MODE_NAMES[state.selectedMode]}`;
+}
+
+// ===================================================================
+// MODE SELECTION
+// ===================================================================
+document.getElementById('mode-grid').addEventListener('click', e => {
+  const card = e.target.closest('.mode-card');
+  if (!card) return;
+  document.querySelectorAll('.mode-card').forEach(c => {
+    c.classList.remove('selected');
+    c.classList.remove('glass-panel','border-2','border-primary','ai-glow');
+    c.classList.add('bg-surface-container-low','border','border-outline-variant');
+    const check = c.querySelector('.absolute');
+    if (check) check.remove();
+  });
+  card.classList.add('selected','glass-panel','border-2','border-primary','ai-glow');
+  card.classList.remove('bg-surface-container-low','border','border-outline-variant');
+  const check = document.createElement('div');
+  check.className = 'absolute top-4 right-4';
+  check.innerHTML = '<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings:\'FILL\' 1;">check_circle</span>';
+  card.appendChild(check);
+  state.selectedMode = card.dataset.mode;
+  updateSidebar();
+});
+
+// ===================================================================
+// ANALYZE
+// ===================================================================
+document.getElementById('analyze-btn').addEventListener('click', () => {
+  if (state.isAnalyzing) return;
+  if (state.files.length === 0) { showToast('Upload at least one document'); return; }
+  runAnalysis();
+});
+
+async function runAnalysis() {
+  state.isAnalyzing = true;
+  const btn = document.getElementById('analyze-btn');
+  const btnText = btn.querySelector('.btn-text');
+  const btnIcon = btn.querySelector('.btn-icon');
+  const loadingDots = btn.querySelector('.loading-dots');
+  const ticker = document.getElementById('status-ticker');
+  const tickerText = document.getElementById('ticker-text');
+
+  btn.classList.add('shimmer-btn','pointer-events-none');
+  btnText.textContent = 'Analyzing';
+  btnIcon.classList.add('hidden');
+  loadingDots.classList.remove('hidden');
+  loadingDots.classList.add('flex');
+  ticker.classList.remove('hidden');
+
+  const messages = [
+    'Reading your documents...',
+    'Extracting key figures...',
+    'Cross-referencing data...',
+    'Applying ' + MODE_NAMES[state.selectedMode] + '...',
+    'Generating action plan...',
+    'Finalizing results...'
+  ];
+  let mi = 0;
+  tickerText.textContent = messages[mi];
+  const tickInterval = setInterval(() => {
+    mi = (mi + 1) % messages.length;
+    tickerText.textContent = messages[mi];
+  }, 1800);
+
+  try {
+    const data = await callClaudeAPI();
+    clearInterval(tickInterval);
+    state.results = data;
+    state.completedActions.clear();
+    addToHistory(data);
+    renderResults(data);
+    document.getElementById('results-section').classList.add('visible');
+    document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById('chat-badge').classList.remove('hidden');
+    showToast('Analysis complete!', 'success');
+  } catch (err) {
+    clearInterval(tickInterval);
+    showToast('Error: ' + (err.message || 'API call failed'), 'error');
+    console.error(err);
+  }
+
+  resetBtn();
+  state.isAnalyzing = false;
+}
+
+function resetBtn() {
+  const btn = document.getElementById('analyze-btn');
+  btn.classList.remove('shimmer-btn','pointer-events-none');
+  btn.querySelector('.btn-text').textContent = 'Analyze My Documents';
+  btn.querySelector('.btn-icon').classList.remove('hidden');
+  btn.querySelector('.loading-dots').classList.add('hidden');
+  btn.querySelector('.loading-dots').classList.remove('flex');
+  document.getElementById('status-ticker').classList.add('hidden');
+}
+
+async function callClaudeAPI() {
+  const contentBlocks = [];
+  for (const file of state.files) {
+    const isPDF = file.mimeType === 'application/pdf';
+    contentBlocks.push({
+      type: isPDF ? 'document' : 'image',
+      source: { type: 'base64', media_type: file.mimeType, data: file.base64 }
+    });
+    contentBlocks.push({
+      type: 'text',
+      text: `[Above is the document named "${file.name}", detected type: ${file.detectedType}]`
+    });
+  }
+  contentBlocks.push({ type: 'text', text: MODE_INSTRUCTIONS[state.selectedMode] });
+
+  const resp = await fetch(API_ANALYZE, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      system: SYSTEM_PROMPT,
+      messages: [{ role: 'user', content: contentBlocks }],
+      max_tokens: 4096
+    })
+  });
+
+  if (!resp.ok) {
+    const err = await resp.json();
+    throw new Error(err.error?.message || `Server error ${resp.status}`);
+  }
+
+  const json = await resp.json();
+  const raw = json.content[0].text.trim();
+  const cleaned = raw.replace(/^```(?:json)?\n?/,'').replace(/\n?```$/,'');
+  return JSON.parse(cleaned);
+}
+
+// ===================================================================
+// RESULTS RENDERING
+// ===================================================================
+function renderResults(data) {
+  // Summary
+  document.getElementById('result-summary').textContent = data.summary || 'Analysis complete.';
+  const docsEl = document.getElementById('result-docs');
+  docsEl.innerHTML = (data.documents_analyzed || []).map(d =>
+    `<span class="bg-surface-variant px-3 py-1 rounded-lg text-xs font-mono" style="font-family:'IBM Plex Mono',monospace;">${d}</span>`
+  ).join('');
+
+  // Flags
+  const flagsEl = document.getElementById('flags-container');
+  flagsEl.innerHTML = (data.flags || []).slice(0, 4).map(f => `
+    <div class="p-4 rounded-xl flex gap-3 items-start border text-sm ${f.type === 'warning' ? 'flag-warning' : f.type === 'opportunity' ? 'flag-opportunity' : 'flag-info'}">
+      <span class="material-symbols-outlined text-lg shrink-0">${f.type === 'warning' ? 'warning' : f.type === 'opportunity' ? 'trending_up' : 'info'}</span>
+      <span>${f.message}</span>
+    </div>
+  `).join('');
+
+  // Mode-specific content
+  const container = document.getElementById('mode-results');
+  container.innerHTML = '';
+
+  switch (state.selectedMode) {
+    case 'action_planner': renderActionPlanner(data, container); break;
+    case 'tax_analyzer':   renderTaxAnalyzer(data, container); break;
+    case 'financial_health': renderFinancialHealth(data, container); break;
+    case 'learn_mode':     renderLearnMode(data, container); break;
+    case 'debt_ranker':    renderDebtRanker(data, container); break;
+    case 'deadline_tracker': renderDeadlineTracker(data, container); break;
+    default:               renderActionPlanner(data, container);
+  }
+
+  updateProgress();
+}
+
+// --- Action Planner (and default) ---
+function renderActionPlanner(data, container) {
+  const actions = data.actions || [];
+  if (!actions.length) { container.innerHTML = '<p class="text-on-surface-variant text-sm">No actions returned.</p>'; return; }
+
+  const header = document.createElement('div');
+  header.className = 'flex items-center justify-between mb-2';
+  header.innerHTML = `<h2 class="text-xl font-bold">Action Items</h2>
+    <span class="text-xs font-mono text-on-surface-variant" style="font-family:'IBM Plex Mono',monospace;">${actions.length} items · sorted by urgency</span>`;
+  container.appendChild(header);
+
+  const sorted = [...actions].sort((a, b) => {
+    const order = { urgent: 0, high: 1, medium: 2, suggestion: 3 };
+    return (order[a.urgency] ?? 4) - (order[b.urgency] ?? 4);
+  });
+
+  sorted.forEach((action, i) => {
+    container.appendChild(buildActionCard(action, i));
+  });
+  attachAccordions();
+}
+
+function buildActionCard(action, i) {
+  const div = document.createElement('div');
+  div.className = `action-card bg-surface-container rounded-2xl border border-outline-variant border-l-4 overflow-hidden transition-all fade-in urgency-${action.urgency}`;
+  div.style.animationDelay = `${i * 0.08}s`;
+  div.dataset.actionId = action.id;
+
+  const badgeClass = `badge-${action.urgency}`;
+  const impactHtml = action.financial_impact ? `<span class="text-secondary flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-sm">payments</span>${action.financial_impact}</span>` : '';
+  const deadlineHtml = action.deadline ? `<span class="text-error flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-sm">schedule</span>${action.deadline}</span>` : '';
+  const timeHtml = action.estimated_time ? `<span class="text-on-surface-variant flex items-center gap-1 text-sm"><span class="material-symbols-outlined text-sm">timer</span>${action.estimated_time}</span>` : '';
+
+  const srcHtml = (action.source_documents || []).map(s =>
+    `<span class="text-xs font-mono bg-surface-variant px-2 py-0.5 rounded" style="font-family:'IBM Plex Mono',monospace;">${s}</span>`
+  ).join('');
+
+  const stepsHtml = (action.steps || []).map((s, si) =>
+    `<li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${si + 1}</span><span>${s.replace(/^Step \d+:\s*/i,'')}</span></li>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="p-5 flex items-start gap-5">
+      <input type="checkbox" class="action-checkbox w-5 h-5 rounded mt-1 bg-surface border-outline-variant text-primary focus:ring-primary cursor-pointer shrink-0" data-id="${action.id}"/>
+      <div class="flex-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-3 mb-2">
+          <span class="text-xs font-bold px-3 py-1 rounded-full ${badgeClass}">${action.urgency.toUpperCase()}</span>
+          <h4 class="font-bold text-base">${action.title}</h4>
+        </div>
+        <div class="flex flex-wrap gap-4 mb-2">
+          ${deadlineHtml}${impactHtml}${timeHtml}
+        </div>
+        <div class="flex flex-wrap gap-2">${srcHtml}</div>
+      </div>
+      <button class="accordion-trigger flex items-center gap-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant px-3 py-2 rounded-xl transition-all text-sm shrink-0">
+        <span class="hidden md:inline text-xs">Details</span>
+        <span class="material-symbols-outlined transition-transform duration-300 text-lg">expand_more</span>
+      </button>
+    </div>
+    <div class="accordion bg-surface-container-highest border-t border-outline-variant">
+      <div class="p-5">
+        <p class="text-sm text-on-surface mb-4 leading-relaxed">${action.explanation}</p>
+        ${stepsHtml ? `<ul class="space-y-3 text-sm text-on-surface-variant">${stepsHtml}</ul>` : ''}
+        <div class="mt-4 flex gap-3">
+          <button class="ask-followup text-xs font-bold text-secondary border border-secondary/30 px-3 py-2 rounded-lg hover:bg-secondary/10 transition-all flex items-center gap-2" data-action-id="${action.id}" data-action-title="${action.title}">
+            <span class="material-symbols-outlined text-sm">chat</span> Ask follow-up
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  return div;
+}
+
+function attachAccordions() {
+  document.querySelectorAll('.accordion-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.action-card');
+      const acc = card.querySelector('.accordion');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      acc.classList.toggle('open');
+      icon.style.transform = acc.classList.contains('open') ? 'rotate(180deg)' : '';
+    });
+  });
+  document.querySelectorAll('.ask-followup').forEach(btn => {
+    btn.addEventListener('click', () => {
+      openChat(btn.dataset.actionTitle);
+    });
+  });
+  document.querySelectorAll('.action-checkbox').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.id;
+      if (cb.checked) state.completedActions.add(id);
+      else state.completedActions.delete(id);
+      const content = cb.closest('.action-card').querySelector('.flex-1');
+      content.style.opacity = cb.checked ? '0.5' : '1';
+      updateProgress();
+    });
+  });
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.action-checkbox').length;
+  const done = state.completedActions.size;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${done} of ${total} actions completed`;
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// --- Tax Analyzer ---
+function renderTaxAnalyzer(data, container) {
+  const ts = data.tax_summary || {};
+  if (Object.keys(ts).length) {
+    const taxCard = document.createElement('div');
+    taxCard.className = 'bg-surface-container rounded-2xl border border-outline-variant p-6 mb-6 fade-in';
+    taxCard.innerHTML = `
+      <div class="text-xs font-mono text-secondary mb-4 tracking-widest uppercase" style="font-family:'IBM Plex Mono',monospace;">Tax Summary</div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        ${ts.total_income ? `<div class="bg-surface-container-low p-4 rounded-xl">
+          <div class="text-xs text-on-surface-variant mb-1">Total Income</div>
+          <div class="text-xl font-bold font-mono text-on-surface" style="font-family:'IBM Plex Mono',monospace;">${ts.total_income}</div>
+        </div>` : ''}
+        ${ts.estimated_refund ? `<div class="bg-green-900/20 border border-green-500/30 p-4 rounded-xl">
+          <div class="text-xs text-green-400 mb-1">Est. Refund</div>
+          <div class="text-xl font-bold font-mono text-green-300" style="font-family:'IBM Plex Mono',monospace;">${ts.estimated_refund}</div>
+        </div>` : ''}
+        ${ts.estimated_tax_owed ? `<div class="bg-red-900/20 border border-red-500/30 p-4 rounded-xl">
+          <div class="text-xs text-red-400 mb-1">Tax Owed</div>
+          <div class="text-xl font-bold font-mono text-red-300" style="font-family:'IBM Plex Mono',monospace;">${ts.estimated_tax_owed}</div>
+        </div>` : ''}
+        ${ts.effective_rate ? `<div class="bg-surface-container-low p-4 rounded-xl">
+          <div class="text-xs text-on-surface-variant mb-1">Effective Rate</div>
+          <div class="text-xl font-bold font-mono text-primary" style="font-family:'IBM Plex Mono',monospace;">${ts.effective_rate}</div>
+        </div>` : ''}
+        ${ts.deductions_found ? `<div class="bg-surface-container-low p-4 rounded-xl col-span-2 md:col-span-1">
+          <div class="text-xs text-on-surface-variant mb-1">Deductions Found</div>
+          <div class="text-xl font-bold font-mono text-secondary" style="font-family:'IBM Plex Mono',monospace;">${ts.deductions_found}</div>
+        </div>` : ''}
+      </div>`;
+    container.appendChild(taxCard);
+  }
+  renderActionPlanner(data, container);
+}
+
+// --- Financial Health ---
+function renderFinancialHealth(data, container) {
+  const score = typeof data.health_score === 'number' ? data.health_score : 72;
+  const sub = data.sub_scores || {};
+  const color = score >= 75 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+
+  // Score gauge
+  const r = 80, cx = 100, cy = 100;
+  const circ = Math.PI * r;
+  const offset = circ - (score / 100) * circ;
+  const dashArr = circ;
+
+  const gaugeDiv = document.createElement('div');
+  gaugeDiv.className = 'bg-surface-container rounded-2xl border border-outline-variant p-6 mb-6 fade-in';
+  gaugeDiv.innerHTML = `
+    <div class="text-xs font-mono text-on-surface-variant mb-4 tracking-widest uppercase" style="font-family:'IBM Plex Mono',monospace;">Financial Health Score</div>
+    <div class="flex flex-col md:flex-row gap-8 items-center">
+      <div class="relative flex-shrink-0">
+        <svg viewBox="0 0 200 120" width="220" height="132">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ef4444"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 110 A 80 80 0 0 1 180 110" stroke="#273647" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path id="score-arc" d="M 20 110 A 80 80 0 0 1 180 110" stroke="url(#hg)" stroke-width="14" fill="none" stroke-linecap="round"
+            stroke-dasharray="${circ}" stroke-dashoffset="${circ}" style="transition:stroke-dashoffset 1.4s cubic-bezier(0.34,1.2,0.64,1);"/>
+          <text x="100" y="100" text-anchor="middle" font-size="42" font-weight="700" fill="white" id="score-num">0</text>
+          <text x="100" y="118" text-anchor="middle" font-size="12" fill="#94a3b8" font-family="IBM Plex Mono">/100</text>
+        </svg>
+      </div>
+      <div class="flex-1 grid grid-cols-2 gap-4 w-full">
+        ${Object.entries({
+          'Debt Management': sub.debt_management,
+          'Savings Behavior': sub.savings_behavior,
+          'Income Stability': sub.income_stability,
+          'Tax Compliance': sub.tax_compliance
+        }).map(([label, val]) => {
+          const v = typeof val === 'object' ? val.score : val;
+          const note = typeof val === 'object' ? val.note : null;
+          const sc = typeof v === 'number' ? v : 70;
+          const c = sc >= 75 ? '#10b981' : sc >= 50 ? '#f59e0b' : '#ef4444';
+          return `<div class="bg-surface-container-low p-4 rounded-xl">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs text-on-surface-variant">${label}</span>
+              <span class="font-mono text-sm font-bold" style="color:${c};font-family:'IBM Plex Mono',monospace;">${sc}</span>
+            </div>
+            <div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+              <div class="h-full rounded-full score-bar" data-width="${sc}" style="width:0%;background:${c};transition:width 1.2s cubic-bezier(0.34,1.2,0.64,1);"></div>
+            </div>
+            ${note ? `<p class="text-xs text-on-surface-variant mt-2">${note}</p>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  container.appendChild(gaugeDiv);
+
+  // Animate
+  setTimeout(() => {
+    document.getElementById('score-arc').style.strokeDashoffset = String(offset);
+    let current = 0;
+    const target = score;
+    const step = () => {
+      current = Math.min(current + 2, target);
+      const el = document.getElementById('score-num');
+      if (el) el.textContent = current;
+      if (current < target) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    document.querySelectorAll('.score-bar').forEach(bar => {
+      const w = bar.dataset.width;
+      setTimeout(() => { bar.style.width = w + '%'; }, 100);
+    });
+  }, 200);
+
+  renderActionPlanner(data, container);
+}
+
+// --- Learn Mode ---
+function renderLearnMode(data, container) {
+  const actions = data.actions || [];
+  const header = document.createElement('div');
+  header.className = 'mb-6';
+  header.innerHTML = `
+    <h2 class="text-xl font-bold mb-2">Document Breakdown</h2>
+    <p class="text-sm text-on-surface-variant">Every field and term explained in plain English — no jargon.</p>`;
+  container.appendChild(header);
+
+  actions.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = `bg-surface-container rounded-2xl border border-outline-variant border-l-4 border-l-tertiary-container p-5 fade-in`;
+    card.style.animationDelay = `${i * 0.06}s`;
+    card.innerHTML = `
+      <div class="flex items-start gap-4">
+        <div class="w-8 h-8 rounded-xl bg-tertiary-container/30 border border-tertiary-container/50 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-tertiary text-sm">auto_stories</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            ${(item.source_documents || []).map(s => `<span class="text-xs font-mono bg-surface-variant px-2 py-0.5 rounded" style="font-family:'IBM Plex Mono',monospace;">${s}</span>`).join('')}
+            <h4 class="font-bold text-sm text-tertiary">${item.title}</h4>
+          </div>
+          <p class="text-sm text-on-surface leading-relaxed">${item.explanation}</p>
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+}
+
+// --- Debt Ranker ---
+function renderDebtRanker(data, container) {
+  const debts = data.debts || [];
+  if (debts.length) {
+    const debtHeader = document.createElement('div');
+    debtHeader.className = 'mb-6';
+    debtHeader.innerHTML = `
+      <h2 class="text-xl font-bold mb-1">Avalanche Debt Payoff Ranking</h2>
+      <p class="text-sm text-on-surface-variant">Highest interest rate first — the mathematically optimal strategy.</p>`;
+    container.appendChild(debtHeader);
+
+    const maxRate = Math.max(...debts.map(d => parseFloat(d.interest_rate) || 0));
+
+    debts.forEach((debt, i) => {
+      const rate = parseFloat(debt.interest_rate) || 0;
+      const barWidth = maxRate > 0 ? Math.round((rate / maxRate) * 100) : 50;
+      const urgColor = i === 0 ? '#ef4444' : i === 1 ? '#f59e0b' : '#3b82f6';
+      const card = document.createElement('div');
+      card.className = 'bg-surface-container rounded-2xl border border-outline-variant p-5 mb-4 fade-in';
+      card.style.animationDelay = `${i * 0.1}s`;
+      card.innerHTML = `
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0" style="background:${urgColor}22;color:${urgColor};border:1px solid ${urgColor}44;">#${i+1}</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap justify-between items-start gap-2">
+              <div>
+                <div class="font-bold">${debt.lender || 'Debt ' + (i+1)}</div>
+                <div class="text-xs text-on-surface-variant">${debt.type || 'Loan'}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-mono font-bold text-sm" style="font-family:'IBM Plex Mono',monospace;color:${urgColor};">${typeof debt.interest_rate === 'string' ? debt.interest_rate : debt.interest_rate + '%'} APR</div>
+                <div class="text-xs text-on-surface-variant font-mono" style="font-family:'IBM Plex Mono',monospace;">${debt.balance || 'N/A'} balance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="flex justify-between text-xs text-on-surface-variant mb-1">
+            <span>Interest Rate</span><span>${typeof debt.interest_rate === 'string' ? debt.interest_rate : debt.interest_rate + '%'}</span>
+          </div>
+          <div class="w-full h-2.5 bg-surface-variant rounded-full overflow-hidden">
+            <div class="h-full rounded-full debt-bar" data-width="${barWidth}" style="width:0%;background:${urgColor};"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-xs">
+          <div class="bg-surface-container-low p-3 rounded-xl">
+            <div class="text-on-surface-variant mb-1">Min Payment</div>
+            <div class="font-mono font-bold" style="font-family:'IBM Plex Mono',monospace;">${debt.minimum_payment || 'N/A'}</div>
+          </div>
+          <div class="bg-surface-container-low p-3 rounded-xl">
+            <div class="text-on-surface-variant mb-1">Payoff Time</div>
+            <div class="font-mono font-bold" style="font-family:'IBM Plex Mono',monospace;">${debt.payoff_months_avalanche ? debt.payoff_months_avalanche + ' mo' : 'N/A'}</div>
+          </div>
+          <div class="bg-green-900/20 border border-green-500/20 p-3 rounded-xl">
+            <div class="text-green-400 mb-1">Interest Saved</div>
+            <div class="font-mono font-bold text-green-300" style="font-family:'IBM Plex Mono',monospace;">${debt.interest_saved || 'N/A'}</div>
+          </div>
+        </div>`;
+      container.appendChild(card);
+    });
+
+    // Animate bars
+    setTimeout(() => {
+      document.querySelectorAll('.debt-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }, 100);
+  }
+
+  renderActionPlanner(data, container);
+}
+
+// --- Deadline Tracker ---
+function renderDeadlineTracker(data, container) {
+  const deadlines = data.deadlines || [];
+  const header = document.createElement('div');
+  header.className = 'mb-6';
+  header.innerHTML = `
+    <h2 class="text-xl font-bold mb-1">Upcoming Deadlines</h2>
+    <p class="text-sm text-on-surface-variant">All dates extracted from your documents, sorted by urgency.</p>`;
+  container.appendChild(header);
+
+  if (!deadlines.length && data.actions) {
+    // Fall back to actions with deadlines
+    const withDeadlines = (data.actions || []).filter(a => a.deadline);
+    withDeadlines.forEach(a => deadlines.push({ title: a.title, date: a.deadline, urgency: a.urgency, consequence: a.explanation, action_required: (a.steps || [])[0] || '' }));
+  }
+
+  const urgColor = { urgent: '#ef4444', high: '#f59e0b', medium: '#3b82f6', suggestion: '#10b981' };
+
+  const timelineDiv = document.createElement('div');
+  timelineDiv.className = 'relative space-y-0 pl-8 mb-8';
+  // Vertical line
+  timelineDiv.innerHTML = `<div class="absolute left-3 top-0 bottom-0 w-0.5 bg-outline-variant"></div>`;
+
+  deadlines.forEach((d, i) => {
+    const urg = d.urgency || 'medium';
+    const color = urgColor[urg] || '#64748b';
+    const item = document.createElement('div');
+    item.className = 'relative mb-6 fade-in';
+    item.style.animationDelay = `${i * 0.08}s`;
+    item.innerHTML = `
+      <div class="absolute -left-5 top-4 w-4 h-4 rounded-full border-2 border-surface" style="background:${color};"></div>
+      <div class="bg-surface-container rounded-xl border border-outline-variant p-4 ml-4" style="border-left:3px solid ${color};">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+          <span class="font-bold text-sm">${d.title}</span>
+          <span class="font-mono text-xs font-bold px-3 py-1 rounded-full" style="font-family:'IBM Plex Mono',monospace;background:${color}22;color:${color};">${d.date || 'TBD'}</span>
+        </div>
+        ${d.consequence ? `<p class="text-xs text-on-surface-variant mb-2">${d.consequence}</p>` : ''}
+        ${d.action_required ? `<p class="text-xs text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-xs">arrow_right</span>${d.action_required}</p>` : ''}
+      </div>`;
+    timelineDiv.appendChild(item);
+  });
+  container.appendChild(timelineDiv);
+
+  if (!deadlines.length) {
+    const empty = document.createElement('div');
+    empty.className = 'text-center py-8 text-on-surface-variant text-sm';
+    empty.textContent = 'No specific deadlines found in uploaded documents.';
+    container.appendChild(empty);
+  }
+
+  renderActionPlanner(data, container);
+}
+
+// ===================================================================
+// CHAT
+// ===================================================================
+const chatPanel = document.getElementById('chat-panel');
+const overlay = document.getElementById('overlay');
+
+function openChat(prefill) {
+  chatPanel.classList.add('open');
+  overlay.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  if (prefill) {
+    document.getElementById('chat-input').value = `Tell me more about: "${prefill}"`;
+    document.getElementById('chat-input').focus();
+  }
+  document.getElementById('chat-badge').classList.add('hidden');
+}
+
+document.getElementById('chat-fab').addEventListener('click', () => openChat());
+document.getElementById('chat-nav-btn').addEventListener('click', e => { e.preventDefault(); openChat(); });
+document.getElementById('close-chat').addEventListener('click', closeChat);
+overlay.addEventListener('click', closeChat);
+
+function closeChat() {
+  chatPanel.classList.remove('open');
+  overlay.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('chat-send').addEventListener('click', sendChat);
+document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const messagesEl = document.getElementById('chat-messages');
+  const userBubble = document.createElement('div');
+  userBubble.className = 'ml-auto max-w-xs bg-primary-container rounded-2xl rounded-tr-sm p-4 text-sm text-on-primary-container';
+  userBubble.textContent = msg;
+  messagesEl.appendChild(userBubble);
+
+  const typingBubble = document.createElement('div');
+  typingBubble.className = 'bg-surface-container-low rounded-2xl rounded-tl-sm p-4 text-sm text-on-surface-variant border border-outline-variant max-w-sm';
+  typingBubble.innerHTML = '<span class="dot-pulse flex gap-1"><span>·</span><span>·</span><span>·</span></span>';
+  messagesEl.appendChild(typingBubble);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  state.chatHistory.push({ role: 'user', content: msg });
+
+  try {
+    const context = state.results
+      ? `Context from analyzed documents: ${JSON.stringify({ summary: state.results.summary, mode: state.results.mode, docs: state.results.documents_analyzed })}`
+      : '';
+    const resp = await fetch(API_CHAT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system: 'You are ClearFin, a helpful financial advisor. Answer in plain English, concisely. No jargon. ' + context,
+        messages: state.chatHistory.slice(-8)
+      })
+    });
+    const data = await resp.json();
+    const reply = data.content[0].text;
+    state.chatHistory.push({ role: 'assistant', content: reply });
+    typingBubble.innerHTML = `<span class="text-xs font-mono text-secondary block mb-2" style="font-family:'IBM Plex Mono',monospace;">ClearFin AI</span>${reply.replace(/\n/g,'<br/>')}`;
+  } catch (e) {
+    typingBubble.textContent = 'Error: ' + (e.message || 'Could not reach server');
+  }
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+// ===================================================================
+// EXPORT PDF
+// ===================================================================
+document.getElementById('export-btn').addEventListener('click', exportPDF);
+
+function exportPDF() {
+  if (!state.results) { showToast('No analysis to export'); return; }
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const margin = 15;
+    let y = margin;
+    const pageW = doc.internal.pageSize.width;
+    const lineH = 7;
+
+    const addLine = (text, size=10, bold=false, color=[212,228,250]) => {
+      if (y > 270) { doc.addPage(); y = margin; }
+      doc.setFontSize(size);
+      doc.setFont('helvetica', bold ? 'bold' : 'normal');
+      doc.setTextColor(...color);
+      doc.text(text || '', margin, y);
+      y += lineH;
+    };
+
+    const addWrapped = (text, size=9, color=[180,196,216]) => {
+      if (!text) return;
+      const lines = doc.splitTextToSize(text, pageW - margin * 2);
+      doc.setFontSize(size);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(...color);
+      lines.forEach(line => {
+        if (y > 270) { doc.addPage(); y = margin; }
+        doc.text(line, margin, y);
+        y += 5.5;
+      });
+    };
+
+    // Header
+    doc.setFillColor(5, 20, 36);
+    doc.rect(0, 0, pageW, 297, 'F');
+    doc.setFillColor(26, 86, 219);
+    doc.rect(0, 0, pageW, 28, 'F');
+    doc.setFontSize(20); doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255);
+    doc.text('ClearFin AI', margin, 16);
+    doc.setFontSize(10); doc.setFont('helvetica','normal'); doc.setTextColor(180,196,255);
+    doc.text('Financial Action Plan · ' + new Date().toLocaleDateString(), margin, 23);
+    doc.setFontSize(10); doc.setTextColor(100,180,255);
+    doc.text(MODE_NAMES[state.results.mode || 'action_planner'], pageW - margin, 16, { align:'right' });
+    y = 38;
+
+    addLine('Summary', 12, true);
+    addWrapped(state.results.summary);
+    y += 3;
+
+    addLine('Documents Analyzed', 11, true);
+    addWrapped((state.results.documents_analyzed || []).join(' · '));
+    y += 3;
+
+    const actions = state.results.actions || [];
+    if (actions.length) {
+      addLine('Action Items', 12, true);
+      y += 2;
+      actions.forEach((a, i) => {
+        if (y > 255) { doc.addPage(); y = margin; }
+        const urgColors = { urgent: [239,68,68], high: [245,158,11], medium: [59,130,246], suggestion: [16,185,129] };
+        const uc = urgColors[a.urgency] || [100,116,139];
+        doc.setFillColor(...uc);
+        doc.rect(margin, y - 1, 2, lineH - 1, 'F');
+        doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(212,228,250);
+        doc.text(`${i+1}. ${a.title}`, margin + 4, y + 4);
+        doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(...uc);
+        doc.text(a.urgency.toUpperCase(), pageW - margin, y + 4, { align:'right' });
+        y += 8;
+        addWrapped(a.explanation, 9, [150,170,200]);
+        if (a.steps) { (a.steps || []).forEach((s, si) => addWrapped(`  ${si+1}. ${s.replace(/^Step \d+:\s*/i,'')}`, 8.5, [130,150,180])); }
+        if (a.deadline) addLine(`  Deadline: ${a.deadline}`, 8, false, [239,68,68]);
+        if (a.financial_impact) addLine(`  Impact: ${a.financial_impact}`, 8, false, [76,215,246]);
+        y += 2;
+      });
+    }
+
+    y += 4;
+    doc.setFontSize(8); doc.setTextColor(100,116,139);
+    doc.text('Generated by ClearFin AI · West Hacks 2026 · ' + new Date().toLocaleDateString(), margin, y);
+
+    doc.save(`ClearFin_Plan_${new Date().toISOString().slice(0,10)}.pdf`);
+    showToast('PDF exported!', 'success');
+  } catch (e) {
+    showToast('Export error: ' + e.message, 'error');
+  }
+}
+
+// ===================================================================
+// DOCUMENT HISTORY
+// ===================================================================
+function addToHistory(data) {
+  const entry = {
+    id: Date.now(),
+    mode: data.mode || state.selectedMode,
+    docs: data.documents_analyzed || state.files.map(f => f.name),
+    summary: (data.summary || '').slice(0, 100) + '...',
+    date: new Date().toLocaleDateString(),
+    actions: (data.actions || []).length
+  };
+  state.docHistory.unshift(entry);
+  renderHistory();
+}
+
+function renderHistory() {
+  const el = document.getElementById('doc-history-list');
+  if (!state.docHistory.length) return;
+  el.className = 'space-y-3';
+  el.innerHTML = state.docHistory.map((h, i) => `
+    <div class="bg-surface-container rounded-2xl border border-outline-variant p-5 flex items-start gap-4 fade-in">
+      <div class="w-10 h-10 rounded-xl bg-primary-container/20 border border-primary-container/30 flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-primary text-lg">${MODE_ICONS[h.mode] || 'analytics'}</span>
+      </div>
+      <div class="flex-1">
+        <div class="flex flex-wrap justify-between gap-2 mb-1">
+          <span class="font-bold text-sm">${MODE_NAMES[h.mode] || h.mode}</span>
+          <span class="text-xs font-mono text-on-surface-variant" style="font-family:'IBM Plex Mono',monospace;">${h.date}</span>
+        </div>
+        <div class="text-xs text-on-surface-variant mb-2">${h.docs.join(', ')}</div>
+        <p class="text-sm text-on-surface/70">${h.summary}</p>
+        <div class="text-xs text-secondary mt-1">${h.actions} action items generated</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===================================================================
+// DEMO MODE
+// ===================================================================
+document.getElementById('demo-btn').addEventListener('click', loadDemo);
+
+function loadDemo() {
+  state.results = DEMO_DATA;
+  state.selectedMode = 'action_planner';
+  state.completedActions.clear();
+
+  // Update mode selection UI
+  document.querySelectorAll('.mode-card').forEach(c => {
+    c.classList.remove('selected','glass-panel','border-2','border-primary','ai-glow');
+    c.classList.add('bg-surface-container-low','border','border-outline-variant');
+    const check = c.querySelector('.absolute');
+    if (check) check.remove();
+  });
+  const apCard = document.querySelector('[data-mode="action_planner"]');
+  apCard.classList.add('selected','glass-panel','border-2','border-primary','ai-glow');
+  apCard.classList.remove('bg-surface-container-low','border','border-outline-variant');
+  const check = document.createElement('div');
+  check.className = 'absolute top-4 right-4';
+  check.innerHTML = '<span class="material-symbols-outlined text-primary text-base" style="font-variation-settings:\'FILL\' 1;">check_circle</span>';
+  apCard.appendChild(check);
+
+  // Mock files
+  state.files = [
+    { id: 'demo_1', name: 'W2_2025.pdf', mimeType: 'application/pdf', base64: '', detectedType: 'W-2' },
+    { id: 'demo_2', name: '1099-NEC_Upwork.pdf', mimeType: 'application/pdf', base64: '', detectedType: '1099-NEC' },
+    { id: 'demo_3', name: '1098-E_StudentLoan.pdf', mimeType: 'application/pdf', base64: '', detectedType: '1098-E' },
+  ];
+  renderChips();
+  updateSidebar();
+
+  addToHistory(DEMO_DATA);
+  renderResults(DEMO_DATA);
+  document.getElementById('results-section').classList.add('visible');
+  setTimeout(() => {
+    document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+  showToast('Demo loaded — this is sample data', 'info');
+}
+
+const DEMO_DATA = {
+  mode: 'action_planner',
+  summary: 'You have three documents: a W-2 showing $47,200 in wages from TechCorp, a 1099-NEC showing $8,600 in freelance income from Upwork, and a 1098-E showing $1,840 in student loan interest paid. You have combined income of $55,800 and likely owe self-employment tax on your freelance earnings — but your student loan interest creates a valuable deduction you may be missing.',
+  documents_analyzed: ['W-2 2025 (TechCorp)', '1099-NEC (Upwork Inc)', '1098-E (Navient — Student Loan)'],
+  actions: [
+    {
+      id: 'action_1',
+      title: 'File your federal taxes — deadline April 15',
+      urgency: 'urgent',
+      deadline: 'April 15, 2026',
+      explanation: 'Your W-2 shows $47,200 in wages and $5,100 already withheld in federal taxes. Combined with your $8,600 in 1099 freelance income, you have $55,800 in total gross income. You must file before April 15 to avoid penalties of 5% per month on any taxes owed.',
+      steps: [
+        'Go to IRS Free File at freefile.irs.gov — you qualify based on your income.',
+        'Enter your W-2 information (Box 1 for wages, Box 2 for federal tax withheld).',
+        'Report your 1099-NEC income on Schedule C — do not forget this step.',
+        'Deduct your student loan interest from your 1098-E on Line 21 of Schedule 1.',
+        'Submit before April 15 to avoid a 5% per month late filing penalty.'
+      ],
+      source_documents: ['W-2 2025', '1099-NEC', '1098-E'],
+      estimated_time: '45 minutes',
+      financial_impact: 'Estimated refund: $420'
+    },
+    {
+      id: 'action_2',
+      title: 'Pay self-employment tax on freelance income',
+      urgency: 'high',
+      deadline: 'April 15, 2026',
+      explanation: 'Your $8,600 in Upwork income is self-employment income. The IRS requires you to pay 15.3% self-employment tax ($1,316) on this in addition to regular income tax. Your employer withheld taxes on your W-2 salary, but nothing was withheld from your freelance earnings.',
+      steps: [
+        'Complete Schedule SE (Self-Employment Tax) along with your federal return.',
+        'You owe approximately $1,316 in self-employment tax on your $8,600 freelance income.',
+        'Note: you can deduct half of this SE tax ($658) as a business expense — reducing your income tax.',
+        'Set aside 25–30% of future freelance earnings for quarterly estimated taxes to avoid this surprise next year.'
+      ],
+      source_documents: ['1099-NEC'],
+      estimated_time: '20 minutes',
+      financial_impact: '$1,316 owed in SE tax'
+    },
+    {
+      id: 'action_3',
+      title: 'Claim your $1,840 student loan interest deduction',
+      urgency: 'high',
+      deadline: 'April 15, 2026',
+      explanation: 'Your 1098-E shows you paid $1,840 in student loan interest in 2025. The IRS allows you to deduct up to $2,500 in student loan interest per year, reducing your taxable income. At your income level, this deduction saves you approximately $404 in federal taxes.',
+      steps: [
+        'Locate Box 1 on your 1098-E — it shows the exact interest paid ($1,840).',
+        'Enter this amount on Form 1040, Schedule 1, Line 21 (Student Loan Interest).',
+        'Your taxable income is reduced by $1,840, saving you approximately $404 in taxes.',
+        'This deduction is above-the-line — you get it even if you take the standard deduction.'
+      ],
+      source_documents: ['1098-E'],
+      estimated_time: '5 minutes',
+      financial_impact: '~$404 tax savings'
+    },
+    {
+      id: 'action_4',
+      title: 'Set up quarterly estimated tax payments for 2026',
+      urgency: 'medium',
+      deadline: null,
+      explanation: 'Since you earn freelance income, you are responsible for making quarterly estimated tax payments to the IRS. If you owe more than $1,000 in taxes from freelance income, you may face an underpayment penalty next year unless you pay quarterly.',
+      steps: [
+        'Calculate your estimated quarterly taxes: take your expected freelance income × 25%.',
+        'Pay quarterly using IRS Direct Pay at irs.gov/payments. Deadlines are April 15, June 15, September 15, January 15.',
+        'For $8,600 in freelance income, set aside ~$215/month.',
+        'Consider opening a separate savings account just for your tax fund.'
+      ],
+      source_documents: ['1099-NEC'],
+      estimated_time: '30 minutes to set up',
+      financial_impact: 'Avoids $200+ underpayment penalty'
+    },
+    {
+      id: 'action_5',
+      title: 'Check if you qualify for the Earned Income Credit',
+      urgency: 'suggestion',
+      deadline: null,
+      explanation: 'Based on your income of $55,800, you may be near the eligibility threshold for the Earned Income Tax Credit (EITC). Single filers without children with income under ~$17,640 qualify, but having any qualifying dependents dramatically increases the income limit. Even if you don\'t qualify now, knowing about this credit is valuable.',
+      steps: [
+        'Use the IRS EITC Assistant tool at irs.gov/eitc to check your eligibility in 2 minutes.',
+        'If you have any qualifying dependents (children, certain relatives), the income limit is much higher.',
+        'The EITC is refundable — meaning you receive it even if you owe $0 in taxes.'
+      ],
+      source_documents: ['W-2 2025'],
+      estimated_time: '5 minutes',
+      financial_impact: 'Up to $632 credit if eligible'
+    }
+  ],
+  flags: [
+    { type: 'warning', message: 'Freelance income detected — $1,316 in self-employment tax not withheld. Plan accordingly.' },
+    { type: 'opportunity', message: 'Student loan interest deduction of $1,840 found — worth ~$404 in tax savings.' },
+    { type: 'info', message: 'Combined income of $55,800 keeps you in the 22% federal marginal tax bracket.' }
+  ]
+};
+
+// ===================================================================
+// SERVER HEALTH CHECK
+// ===================================================================
+async function checkServer() {
+  try {
+    const resp = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ping: true }) });
+    // Any response (even 400) means the server is up
+    document.getElementById('api-status').classList.remove('hidden');
+    document.getElementById('api-status').classList.add('flex');
+  } catch (e) {
+    // Server not running — show warning once
+    showToast('Start the server: node server.js', 'warning');
+  }
+}
+checkServer();
+
+// Re-analyze
+document.getElementById('reanalyze-btn').addEventListener('click', () => {
+  if (!state.files.length) { showToast('No documents loaded'); return; }
+  runAnalysis();
+});
+
+// ===================================================================
+// TOAST
+// ===================================================================
+function showToast(msg, type='info') {
+  const colors = { success:'#064e3b', error:'#7f1d1d', info:'#1e3a5f', warning:'#78350f' };
+  const borders = { success:'#10b981', error:'#ef4444', info:'#3b82f6', warning:'#f59e0b' };
+  const t = document.createElement('div');
+  t.style.cssText = `position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;
+    background:${colors[type]};border:1px solid ${borders[type]};color:white;
+    padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;
+    box-shadow:0 4px 24px rgba(0,0,0,0.4);animation:fadeInUp .3s ease-out both;
+    pointer-events:none;white-space:nowrap;font-family:'DM Sans',sans-serif;`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+// ===================================================================
+// DROP ZONE
+// ===================================================================
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', e => handleFiles(e.target.files));
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-active'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-active'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag-active'); handleFiles(e.dataTransfer.files); });
+
+// ===================================================================
+// STICKY HEADER
+// ===================================================================
+window.addEventListener('scroll', () => {
+  const h = document.getElementById('header');
+  if (window.scrollY > 20) h.classList.add('glass-panel','border-primary/20');
+  else h.classList.remove('glass-panel','border-primary/20');
+});
+
+// ===================================================================
+// NAV LINKS
+// ===================================================================
+document.querySelectorAll('.nav-link[data-scroll]').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+    const target = document.getElementById(this.dataset.scroll);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+document.getElementById('chat-nav-btn').addEventListener('click', function () {
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  this.classList.add('active');
+  openChat();
+});
+
+</script>
+</body>
+</html>

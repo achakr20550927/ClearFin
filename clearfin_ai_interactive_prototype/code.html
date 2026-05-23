@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClearFin | AI Financial Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(22, 35, 55, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ai-glow {
+            box-shadow: 0 0 40px -10px rgba(26, 86, 219, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #051424;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #273647;
+            border-radius: 10px;
+        }
+        @keyframes pulse-cyan {
+            0%, 100% { border-color: rgba(6, 182, 212, 0.4); box-shadow: 0 0 10px rgba(6, 182, 212, 0.1); }
+            50% { border-color: rgba(6, 182, 212, 0.8); box-shadow: 0 0 25px rgba(6, 182, 212, 0.3); }
+        }
+        .animate-upload-zone {
+            animation: pulse-cyan 3s infinite ease-in-out;
+            transition: all 0.2s ease-out;
+        }
+        .animate-upload-zone:hover {
+            border-color: rgba(6, 182, 212, 1);
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.4);
+        }
+        .drag-active {
+            background-color: rgba(26, 86, 219, 0.1) !important;
+            animation: pulse-bg 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        .mode-card.selected {
+            border-color: #1a56db !important;
+            box-shadow: 0 0 20px rgba(26, 86, 219, 0.4);
+            background-color: rgba(26, 86, 219, 0.05);
+        }
+        .mode-card.selected .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        .shimmer-btn {
+            background: linear-gradient(90deg, #1a56db 0%, #03b5d3 50%, #1a56db 100%);
+            background-size: 200% auto;
+            animation: shimmer 1.5s infinite linear;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        .dot-pulse span {
+            animation: dot-pulse 1s infinite alternate;
+        }
+        .dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+        .dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes dot-pulse {
+            from { opacity: 0.2; }
+            to { opacity: 1; }
+        }
+        .accordion {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion.open {
+            max-height: 1000px;
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        .transition-all {
+            transition-duration: 200ms !important;
+            transition-timing-function: ease-out !important;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        .progress-bar-fill {
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#00424e",
+                      "error": "#ffb4ab",
+                      "primary": "#b5c4ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "surface-container": "#122131",
+                      "surface-container-high": "#1c2b3c",
+                      "surface-variant": "#273647",
+                      "on-background": "#d4e4fa",
+                      "primary-container": "#1a56db",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "background": "#051424",
+                      "surface-container-highest": "#273647",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "surface-container-low": "#0d1c2d",
+                      "outline-variant": "#434654",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "on-secondary": "#003640",
+                      "inverse-on-surface": "#233143",
+                      "tertiary-container": "#703eda",
+                      "secondary-fixed": "#acedff",
+                      "inverse-primary": "#1353d8",
+                      "on-primary-fixed-variant": "#003dab",
+                      "surface-tint": "#b5c4ff",
+                      "surface-bright": "#2c3a4c",
+                      "primary-fixed": "#dbe1ff",
+                      "secondary": "#4cd7f6",
+                      "error-container": "#93000a",
+                      "secondary-container": "#03b5d3",
+                      "tertiary": "#d0bcff",
+                      "on-surface-variant": "#c3c5d7",
+                      "on-surface": "#d4e4fa",
+                      "on-primary": "#00297a",
+                      "on-primary-fixed": "#00174d",
+                      "surface": "#051424",
+                      "outline": "#8d90a0",
+                      "on-error": "#690005",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "inverse-surface": "#d4e4fa",
+                      "on-primary-container": "#d4dcff",
+                      "on-tertiary": "#3c0091",
+                      "on-tertiary-container": "#e4d7ff",
+                      "surface-dim": "#051424",
+                      "surface-container-lowest": "#010f1f",
+                      "on-secondary-fixed": "#001f26",
+                      "on-error-container": "#ffdad6"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "gutter": "24px",
+                      "xl": "80px",
+                      "xs": "4px",
+                      "lg": "48px",
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-sm": ["DM Sans"],
+                      "headline-lg": ["DM Sans"],
+                      "body-lg": ["DM Sans"],
+                      "headline-lg-mobile": ["DM Sans"],
+                      "code-md": ["IBM Plex Mono"],
+                      "body-md": ["DM Sans"],
+                      "display-lg": ["DM Sans"],
+                      "label-caps": ["DM Sans"],
+                      "headline-md": ["DM Sans"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md custom-scrollbar overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface border-b border-outline-variant transition-all">
+<div class="flex items-center gap-base">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container font-bold text-headline-md">CF</div>
+<div class="flex flex-col">
+<span class="text-headline-md font-headline-md font-bold text-on-surface">ClearFin</span>
+<span class="text-code-md font-code-md text-on-surface-variant leading-tight">financial document analyzer</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<input class="bg-surface-container border border-outline-variant rounded-full px-base pl-10 pr-md py-2 text-body-sm focus:outline-none focus:border-primary-container transition-all w-64 group-hover:w-80" placeholder="Enter API Key" type="password" value="sk-proj-7832X..."/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">lock</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-md py-2 rounded-full font-bold hover:bg-secondary-container transition-all active:scale-95 duration-200" onclick="this.textContent='Connected'; this.classList.replace('bg-primary-container', 'bg-secondary-container');">
+                Connect
+            </button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-md z-40 bg-surface-container border-r border-outline-variant w-[280px] pt-24 hidden md:flex">
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container rounded-lg font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all duration-200" href="#documents">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-caps text-label-caps">Documents</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all duration-200" href="#analysis">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps">Analysis</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<img alt="User Profile" class="w-10 h-10 rounded-full border border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEsooF2L70X1IaBQWT0sg2HHfEnP77BUxGH8UAGs8lnCNm7M1iQOfpEk8n7L_OaBHjIfo8Dw7thFQBmklL4GPmqVFTLu22e79464S7AjXuYIGxgE-6Qj_4WtUhcrIZxR4QZzMw_nuIDHXenm4LsKi_zVtvkgty30Zvk52-PLL9peeQ4J90efKC5fb6mXCdUn-EDaVhrzCRznUl1CFziP1Jon7FTjVegLvJc-25tFkUwh8LUF9qcSAZEUs32HdDE_ulh0V5mM9drfM"/>
+<div class="flex flex-col">
+<span class="text-body-md font-bold">ClearFin User</span>
+<span class="text-body-sm text-on-surface-variant">Pro Intelligence</span>
+</div>
+</div>
+<button class="bg-surface-bright text-primary border border-primary/20 p-md rounded-xl text-label-caps font-bold hover:bg-primary hover:text-on-primary transition-all">
+                UPGRADE PLAN
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] pt-24 px-margin-desktop min-h-screen pb-xl">
+<!-- Screen 1: Dashboard / Main App -->
+<section class="max-w-6xl mx-auto space-y-lg">
+<!-- Hero -->
+<div class="space-y-sm">
+<h1 class="text-display-lg font-display-lg text-white max-w-2xl">
+                    Your financial documents, finally explained.
+                </h1>
+<p class="text-body-lg text-on-surface-variant max-w-xl">
+                    Upload any financial document. ClearFin reads everything—from tax forms to complex bank statements—and delivers instant actionable insights.
+                </p>
+<div class="flex gap-md pt-base">
+<div class="px-md py-2 border border-secondary-fixed-dim rounded-full font-code-md text-code-md text-secondary">
+                        10 document types supported
+                    </div>
+<div class="px-md py-2 border border-secondary-fixed-dim rounded-full font-code-md text-code-md text-secondary">
+                        6 analysis modes
+                    </div>
+</div>
+</div>
+<!-- Upload Zone -->
+<div class="relative">
+<div class="w-full h-80 rounded-2xl border-2 border-dashed border-secondary/40 animate-upload-zone bg-surface-container-low flex flex-col items-center justify-center cursor-pointer group" id="drop-zone">
+<div class="w-16 h-16 bg-surface-variant rounded-full flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-headline-lg">cloud_upload</span>
+</div>
+<span class="text-headline-md font-headline-md text-on-surface">Drop your financial documents here</span>
+<p class="text-body-sm text-on-surface-variant mt-base">Supports PDF, PNG, JPG up to 50MB</p>
+</div>
+<!-- Chip Tray -->
+<div class="flex flex-wrap gap-sm mt-md">
+<div class="flex items-center gap-base px-md py-2 bg-surface-container-highest rounded-lg border-l-4 border-green-500 hover:bg-surface-variant transition-all cursor-default">
+<span class="material-symbols-outlined text-body-md">description</span>
+<span class="text-body-sm">W2_2023.pdf</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-error cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-base px-md py-2 bg-surface-container-highest rounded-lg border-l-4 border-blue-500 hover:bg-surface-variant transition-all cursor-default">
+<span class="material-symbols-outlined text-body-md">image</span>
+<span class="text-body-sm">Paystub_Jan.png</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-error cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-base px-md py-2 bg-surface-container-highest rounded-lg border-l-4 border-purple-500 hover:bg-surface-variant transition-all cursor-default">
+<span class="material-symbols-outlined text-body-md">insert_chart</span>
+<span class="text-body-sm">Portfolio_Statement.pdf</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-error cursor-pointer">close</span>
+</div>
+</div>
+</div>
+<!-- Mode Selector -->
+<div class="space-y-md pt-lg">
+<h2 class="text-label-caps font-label-caps text-on-surface-variant tracking-widest uppercase">Analysis Mode</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md" id="mode-grid">
+<!-- Action Planner Card -->
+<div class="mode-card selected glass-panel p-lg rounded-2xl border-2 border-primary ai-glow cursor-pointer relative group transition-all">
+<div class="absolute top-4 right-4">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<span class="material-symbols-outlined text-primary mb-md">task</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Action Planner</h3>
+<p class="text-body-sm text-on-surface-variant">Step-by-step roadmap for your finances based on analyzed gaps.</p>
+</div>
+<!-- Other Modes -->
+<div class="mode-card bg-surface-container-low p-lg rounded-2xl border border-outline-variant hover:border-primary/50 cursor-pointer transition-all relative">
+<span class="material-symbols-outlined text-on-surface-variant mb-md">account_balance_wallet</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Tax Analyzer</h3>
+<p class="text-body-sm text-on-surface-variant">Optimize deductions and prepare for filing seasons with AI.</p>
+</div>
+<div class="mode-card bg-surface-container-low p-lg rounded-2xl border border-outline-variant hover:border-primary/50 cursor-pointer transition-all relative">
+<span class="material-symbols-outlined text-on-surface-variant mb-md">favorite</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Financial Health</h3>
+<p class="text-body-sm text-on-surface-variant">Real-time score and vitality metrics for your current assets.</p>
+</div>
+<div class="mode-card bg-surface-container-low p-lg rounded-2xl border border-outline-variant hover:border-primary/50 cursor-pointer transition-all relative">
+<span class="material-symbols-outlined text-on-surface-variant mb-md">school</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Learn Mode</h3>
+<p class="text-body-sm text-on-surface-variant">Breaks down complex terms into simple, understandable concepts.</p>
+</div>
+<div class="mode-card bg-surface-container-low p-lg rounded-2xl border border-outline-variant hover:border-primary/50 cursor-pointer transition-all relative">
+<span class="material-symbols-outlined text-on-surface-variant mb-md">format_list_numbered</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Debt Ranker</h3>
+<p class="text-body-sm text-on-surface-variant">Algorithms that prioritize repayments to save interest costs.</p>
+</div>
+<div class="mode-card bg-surface-container-low p-lg rounded-2xl border border-outline-variant hover:border-primary/50 cursor-pointer transition-all relative">
+<span class="material-symbols-outlined text-on-surface-variant mb-md">event_upcoming</span>
+<h3 class="text-headline-md font-headline-md mb-xs">Deadline Tracker</h3>
+<p class="text-body-sm text-on-surface-variant">Smart alerts for expirations, renewals, and filing dates.</p>
+</div>
+</div>
+</div>
+<!-- Analyze Button -->
+<div class="flex flex-col items-center pt-md gap-md">
+<button class="group flex items-center justify-center gap-md bg-primary-container text-on-primary-container px-xl py-lg rounded-full text-headline-md font-bold hover:bg-secondary-container transition-all shadow-xl hover:shadow-primary/20 ai-glow w-full md:w-auto min-w-[320px]" id="analyze-btn">
+<span class="btn-text">Analyze My Documents</span>
+<span class="material-symbols-outlined btn-icon group-hover:translate-x-2 transition-transform">arrow_forward</span>
+<div class="loading-dots hidden flex gap-1 items-center dot-pulse">
+<span>•</span><span>•</span><span>•</span>
+</div>
+</button>
+<div class="hidden text-code-md font-code-md text-secondary/80" id="status-ticker">
+<span id="ticker-text"></span><span class="cursor-blink">_</span>
+</div>
+</div>
+</section>
+<!-- Screen 2: Results -->
+<section class="max-w-6xl mx-auto space-y-lg mt-xl pt-xl border-t border-outline-variant" id="results-section">
+<div class="flex flex-col md:flex-row gap-lg">
+<!-- Summary Column -->
+<div class="flex-1 space-y-md">
+<div class="glass-panel p-lg rounded-2xl border-l-8 border-secondary-container">
+<div class="flex justify-between items-center mb-md">
+<span class="font-code-md text-code-md text-secondary tracking-widest uppercase">AI Summary</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:rotate-180 transition-transform duration-500">refresh</span>
+</div>
+<p class="text-body-lg mb-lg">
+                            Based on your 2023 W-2 and recent statements, you are currently on track for a 12% increase in tax liability compared to last year. Your debt-to-income ratio has improved by 4 points due to recent credit card payoffs.
+                        </p>
+<div class="flex flex-col gap-sm">
+<h4 class="text-label-caps text-on-surface-variant">ANALYZED DOCUMENTS</h4>
+<div class="flex gap-sm">
+<span class="bg-surface-variant px-sm py-1 rounded text-body-sm">W2_2023</span>
+<span class="bg-surface-variant px-sm py-1 rounded text-body-sm">Checking_Jan</span>
+<span class="bg-surface-variant px-sm py-1 rounded text-body-sm">401k_Stmt</span>
+</div>
+</div>
+</div>
+<!-- Progress -->
+<div class="space-y-sm bg-surface-container-low p-md rounded-xl border border-outline-variant">
+<div class="flex justify-between font-code-md text-code-md">
+<span id="progress-text">3 of 7 actions completed</span>
+<span class="text-secondary" id="progress-percent">42%</span>
+</div>
+<div class="w-full h-3 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-primary-container w-0 rounded-full progress-bar-fill" id="progress-bar-fill"></div>
+</div>
+</div>
+</div>
+<!-- Export / Actions Column -->
+<div class="md:w-1/3 space-y-md">
+<button class="w-full flex items-center justify-center gap-md border border-outline px-lg py-md rounded-xl hover:bg-surface-bright transition-all group">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span class="text-body-md font-bold">Export Action Plan</span>
+</button>
+<!-- Insight Banners -->
+<div class="bg-amber-900/20 border border-amber-500/40 p-md rounded-xl flex gap-md items-start">
+<span class="material-symbols-outlined text-amber-500">warning</span>
+<div class="text-body-sm text-amber-100">Potential tax underpayment detected in Q3 estimates.</div>
+</div>
+<div class="bg-green-900/20 border border-green-500/40 p-md rounded-xl flex gap-md items-start">
+<span class="material-symbols-outlined text-green-500">trending_up</span>
+<div class="text-body-sm text-green-100">Opportunity to refinance auto loan at 1.5% lower rate.</div>
+</div>
+</div>
+</div>
+<!-- Action Items List -->
+<div class="space-y-md">
+<h2 class="text-headline-md font-headline-md">Action Items</h2>
+<!-- Action Card 1 -->
+<div class="action-card bg-surface-container rounded-2xl border border-outline-variant overflow-hidden transition-all">
+<div class="p-lg flex items-center gap-lg">
+<input class="action-checkbox w-6 h-6 rounded bg-surface border-outline-variant text-primary focus:ring-primary transition-all cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center gap-md mb-xs">
+<span class="bg-error-container text-on-error-container text-label-caps px-md py-1 rounded-full font-bold">URGENT</span>
+<h4 class="text-body-lg font-bold">Update Withholding Form (W-4)</h4>
+</div>
+<div class="flex gap-md">
+<span class="text-error flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-body-sm">schedule</span> Due in 4 days</span>
+<span class="text-secondary flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-body-sm">payments</span> Est. $450/mo impact</span>
+</div>
+</div>
+<button class="accordion-trigger flex items-center gap-2 text-on-surface-variant hover:bg-surface-variant p-2 md:px-4 md:py-2 rounded-lg transition-all text-body-sm">
+<span class="hidden md:inline">How to complete this</span>
+<span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+</div>
+<div class="accordion bg-surface-container-highest border-t border-outline-variant">
+<div class="p-lg">
+<p class="text-body-md mb-md">Your current tax filing status does not reflect the document 'Marriage_Cert.pdf' uploaded. Updating your W-4 will prevent over-withholding.</p>
+<ul class="space-y-sm text-body-sm text-on-surface-variant list-disc pl-md">
+<li>Download Form W-4 from the IRS portal.</li>
+<li>Use our 'Learn Mode' to calculate the new allowance number.</li>
+<li>Submit to your HR payroll system.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="action-card bg-surface-container rounded-2xl border border-outline-variant overflow-hidden transition-all">
+<div class="p-lg flex items-center gap-lg">
+<input checked="" class="action-checkbox w-6 h-6 rounded bg-surface border-outline-variant text-primary focus:ring-primary transition-all cursor-pointer" type="checkbox"/>
+<div class="flex-1 transition-opacity duration-200" id="card-content-2">
+<div class="flex items-center gap-md mb-xs">
+<span class="bg-secondary-container text-on-secondary-container text-label-caps px-md py-1 rounded-full font-bold">HIGH</span>
+<h4 class="text-body-lg font-bold">Activate 401(k) Employer Match</h4>
+</div>
+<div class="flex gap-md">
+<span class="text-on-surface-variant flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-body-sm">check_circle</span> <span class="status-label">Completed</span></span>
+<span class="text-secondary flex items-center gap-xs text-body-sm"><span class="material-symbols-outlined text-body-sm">payments</span> $3,200/yr free capital</span>
+</div>
+</div>
+<button class="accordion-trigger flex items-center gap-2 text-on-surface-variant hover:bg-surface-variant p-2 md:px-4 md:py-2 rounded-lg transition-all text-body-sm">
+<span class="hidden md:inline">How to complete this</span>
+<span class="material-symbols-outlined transition-transform duration-300">expand_more</span>
+</button>
+</div>
+<div class="accordion bg-surface-container-highest border-t border-outline-variant">
+<div class="p-lg">
+<p class="text-body-md">Ensuring you contribute enough to get your employer match is a 100% immediate return on investment.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Screen 3: Empty State -->
+<section class="max-w-6xl mx-auto py-xl border-t border-outline-variant mt-xl" id="documents">
+<h2 class="text-headline-md font-headline-md mb-lg">Document History</h2>
+<div class="w-full flex flex-col items-center justify-center py-xl bg-surface-container-lowest rounded-3xl border border-outline-variant/30">
+<div class="w-24 h-24 mb-md flex items-center justify-center">
+<svg class="w-full h-full text-surface-variant fill-current" viewbox="0 0 24 24">
+<path d="M14,2H6A2,2,0,0,0,4,4V20a2,2,0,0,0,2,2H18a2,2,0,0,0,2,-2V8ZM18,20H6V4h7V9h5ZM14,5l3,3H14Z"></path>
+</svg>
+</div>
+<span class="text-headline-md text-on-surface-variant font-bold">No archive documents yet.</span>
+<p class="text-body-md text-on-surface-variant/60 max-w-xs text-center mt-base">
+                    All processed documents will appear here for long-term intelligence and trend tracking.
+                </p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-md bg-surface-dim border-t border-outline-variant mt-xl">
+<div class="flex flex-col md:flex-row items-center gap-md">
+<span class="text-body-md font-bold text-on-surface">ClearFin AI</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">© 2024 ClearFin AI. All rights reserved.</span>
+</div>
+<nav class="flex gap-lg">
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">API Docs</a>
+<a class="text-on-surface-variant text-body-sm hover:text-primary transition-colors" href="#">Support</a>
+</nav>
+</footer>
+<!-- FAB -->
+<button class="fixed bottom-margin-desktop right-margin-desktop w-16 h-16 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-headline-md">chat_bubble</span>
+</button>
+<script>
+        // 1. Upload Zone Interaction
+        const dropZone = document.getElementById('drop-zone');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-active');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('drag-active');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-active');
+            alert('File analysis simulation started...');
+        });
+
+        // 2. Analysis Mode Selection
+        const modeCards = document.querySelectorAll('.mode-card');
+        modeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                modeCards.forEach(c => {
+                    c.classList.remove('selected', 'glass-panel', 'border-2', 'border-primary', 'ai-glow');
+                    c.classList.add('bg-surface-container-low', 'border', 'border-outline-variant');
+                    const icon = c.querySelector('.absolute .material-symbols-outlined');
+                    if(icon) icon.parentElement.remove();
+                });
+                
+                card.classList.add('selected', 'glass-panel', 'border-2', 'border-primary', 'ai-glow');
+                card.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant');
+                
+                // Add checkmark icon if not present
+                if(!card.querySelector('.absolute')) {
+                    const check = document.createElement('div');
+                    check.className = 'absolute top-4 right-4';
+                    check.innerHTML = '<span class="material-symbols-outlined text-primary">check_circle</span>';
+                    card.appendChild(check);
+                }
+            });
+        });
+
+        // 3. Analyze Button Loading & Status Ticker
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const statusTicker = document.getElementById('status-ticker');
+        const tickerText = document.getElementById('ticker-text');
+        const messages = [
+            "Parsing W-2 documents...",
+            "Extracting deductions...",
+            "Cross-referencing bank statements...",
+            "Generating action items...",
+            "Finalizing report..."
+        ];
+
+        analyzeBtn.addEventListener('click', () => {
+            const btnText = analyzeBtn.querySelector('.btn-text');
+            const btnIcon = analyzeBtn.querySelector('.btn-icon');
+            const loadingDots = analyzeBtn.querySelector('.loading-dots');
+            
+            analyzeBtn.classList.add('shimmer-btn', 'pointer-events-none');
+            btnText.textContent = "Analyzing";
+            btnIcon.classList.add('hidden');
+            loadingDots.classList.remove('hidden');
+            statusTicker.classList.remove('hidden');
+            
+            let msgIdx = 0;
+            const interval = setInterval(() => {
+                tickerText.textContent = messages[msgIdx];
+                msgIdx++;
+                if(msgIdx >= messages.length) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('results-section').scrollIntoView({behavior: 'smooth'});
+                        resetBtn();
+                    }, 1000);
+                }
+            }, 1200);
+
+            tickerText.textContent = messages[0];
+        });
+
+        function resetBtn() {
+            const btnText = analyzeBtn.querySelector('.btn-text');
+            const btnIcon = analyzeBtn.querySelector('.btn-icon');
+            const loadingDots = analyzeBtn.querySelector('.loading-dots');
+            
+            analyzeBtn.classList.remove('shimmer-btn', 'pointer-events-none');
+            btnText.textContent = "Analyze My Documents";
+            btnIcon.classList.remove('hidden');
+            loadingDots.classList.add('hidden');
+            statusTicker.classList.add('hidden');
+        }
+
+        // 4. Accordion Logic
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                const card = trigger.closest('.action-card');
+                const accordion = card.querySelector('.accordion');
+                const icon = trigger.querySelector('.material-symbols-outlined');
+                
+                accordion.classList.toggle('open');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 5 & 6. Checkbox & Progress Bar
+        const checkboxes = document.querySelectorAll('.action-checkbox');
+        const progressBarFill = document.getElementById('progress-bar-fill');
+        const progressText = document.getElementById('progress-text');
+        const progressPercent = document.getElementById('progress-percent');
+
+        function updateProgress() {
+            const total = checkboxes.length;
+            const completed = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const percent = Math.round((completed / total) * 100);
+            
+            progressBarFill.style.width = `${percent}%`;
+            progressText.textContent = `${completed} of ${total} actions completed`;
+            progressPercent.textContent = `${percent}%`;
+
+            // Visual state for cards
+            checkboxes.forEach(cb => {
+                const content = cb.nextElementSibling;
+                if(cb.checked) {
+                    content.style.opacity = '0.5';
+                } else {
+                    content.style.opacity = '1';
+                }
+            });
+        }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateProgress);
+        });
+
+        // Initialize progress bar on mount
+        window.addEventListener('load', () => {
+            setTimeout(updateProgress, 300);
+        });
+
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('glass-panel', 'border-primary/20');
+            } else {
+                header.classList.remove('glass-panel', 'border-primary/20');
+            }
+        });
+    </script>
+</body></html>
